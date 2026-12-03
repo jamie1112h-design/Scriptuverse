@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- Scriptuverse front page v1_0_0 (first version made from the live source on 2026-12-03): adds "Your QuVive Plan" top left when signed in; hides the "Four Instruments" and "2 Free Sessions" badges once signed in; adds a footer row with Your QuVive Plan and QuVive Home. Nothing else changed. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -190,6 +191,15 @@
     border-radius: 5px; padding: 9px 20px; cursor: pointer;
   }
   .signin-link:hover { background: rgba(176,120,64,0.10); }
+  .plan-link {
+    position: absolute; top: 22px; left: 32px;
+    font-family: 'Google Sans', Arial, sans-serif;
+    font-size: 17px; font-weight: 700; letter-spacing: 0.5px;
+    color: var(--accent-deep); text-decoration: none;
+    border: 1px solid rgba(176,120,64,0.45);
+    border-radius: 5px; padding: 9px 20px;
+  }
+  .plan-link:hover { background: rgba(176,120,64,0.10); }
   .mode-toggle {
     display: inline-block; margin-top: 12px;
     font-family: 'Google Sans', Arial, sans-serif;
@@ -514,8 +524,16 @@
      and Comfort are unaffected. */
   .footer-identifier {
     margin-top: 24px;
-    margin-bottom: 40px;
+    margin-bottom: 14px;
   }
+  .front-footer-links {
+    position: relative; z-index: 1; text-align: center;
+    margin-bottom: 40px;
+    font-family: 'Google Sans', Arial, sans-serif; font-size: 16px;
+  }
+  .front-footer-links a { color: var(--accent-deep); font-weight: 700; text-decoration: none; }
+  .front-footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .front-footer-links .sep { color: var(--text-faint); margin: 0 14px; }
 
 
 </style>
@@ -524,11 +542,12 @@
 
 <section class="hero">
   <button type="button" class="signin-link" id="signinLink">Sign In</button>
+  <a class="plan-link" id="planLink" href="https://quvive.com/plans.html" style="display:none;">Your QuVive Plan</a>
   <div class="wordmark">Script<span class="uv">uv</span>erse</div>
   <p class="value-prop" id="valueProp">Scripture Advisory Instruments for Dimensions of Life.</p>
   <p class="hero-line">Bring a dilemma or a real question for guidance that matters.</p>
   <p class="hero-line">Receive scripture-anchored counsel based on your own tradition.</p>
-  <div class="badge-row">
+  <div class="badge-row" id="badgeRow">
     <span class="badge badge-tier">Four Instruments</span>
     <span class="badge badge-tier">2 Free Sessions &middot; No Credit Card</span>
   </div>
@@ -691,6 +710,8 @@
     form.style.display = 'none';
     signinLink.style.display = 'none';
     modeToggle.style.display = 'none';
+    document.getElementById('planLink').style.display = '';
+    document.getElementById('badgeRow').style.display = 'none';
     finePrint.textContent = 'Setting up your profile...';
     loadProfile(session.user);
   }
@@ -701,6 +722,8 @@
     setMode('start');
     finePrint.classList.remove('fine-print-attention', 'fine-print-confirmed', 'veteran');
     document.getElementById('profileIntake').style.display = 'none';
+    document.getElementById('planLink').style.display = 'none';
+    document.getElementById('badgeRow').style.display = '';
     document.getElementById('valueProp')?.classList.remove('resolved');
   }
 
@@ -1183,6 +1206,7 @@
 </section>
 
 <div class="footer-identifier">SCRIPTUVERSE &middot; Scripture&ndash;based Instruments</div>
+<div class="front-footer-links"><a href="https://quvive.com/plans.html">Your QuVive Plan</a><span class="sep">&middot;</span><a href="https://quvive.com">QuVive Home</a></div>
 
 </body>
 </html>
