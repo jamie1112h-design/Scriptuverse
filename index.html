@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+<!-- v1_0_1: the signed-in line is now two rows (one sentence each), darker (ink) and 15px instead of 17px. Everything else as v1_0_0. -->
 <!-- Scriptuverse front page v1_0_0 (first version made from the live source on 2026-12-03): adds "Your QuVive Plan" top left when signed in; hides the "Four Instruments" and "2 Free Sessions" badges once signed in; adds a footer row with Your QuVive Plan and QuVive Home. Nothing else changed. -->
 <html lang="en">
 <head>
@@ -142,10 +143,12 @@
     font-size: 17px;
   }
   .email-cta-label.label-confirmed {
-    color: var(--text-dim);
+    color: var(--ink);
     font-weight: 700;
-    font-size: 17px;
+    font-size: 15px;
   }
+  .email-cta-label .signed-row { display: block; }
+  .email-cta-label .signed-row + .signed-row { margin-top: 6px; }
   .email-cta-label.label-confirmed.veteran {
     font-weight: 400;
   }
@@ -704,7 +707,13 @@
   });
 
   function showSignedIn(session) {
-    label.textContent = "You're signed in as " + session.user.email + ". This also opens your free QuVive account.";
+    label.textContent = '';
+    [ "You're signed in as " + session.user.email + '.', 'This also opens your free QuVive account.' ].forEach(function (t) {
+      const row = document.createElement('span');
+      row.className = 'signed-row';
+      row.textContent = t;
+      label.appendChild(row);
+    });
     label.classList.remove('label-error', 'label-attention');
     label.classList.add('label-confirmed');
     form.style.display = 'none';
