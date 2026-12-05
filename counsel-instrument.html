@@ -35,8 +35,8 @@
 <body>
 
 <header class="site-header">
-  <a class="logo" href="index.html">SCRIPTUVERSE</a>
-  <div class="suite-label">Counsel</div>
+  <a class="logo" href="index.html" data-exit>SCRIPTUVERSE</a>
+  <div class="suite-label">Counsel<span class="hdr-sep">&middot;</span><a class="plan-link-h" href="https://quvive.com/plans.html" data-exit>Your QuVive Plan</a></div>
 </header>
 
 <div class="hero">
@@ -139,6 +139,24 @@
   </div>
 
 </main>
+
+<footer class="site-footer">
+  <a href="index.html" data-exit>&larr; All Instruments</a>
+  <span class="sep">&middot;</span>
+  <a href="https://quvive.com/plans.html" data-exit>Your QuVive Plan</a>
+  <span class="sep">&middot;</span>
+  <a href="https://quvive.com" data-exit>QuVive Home</a>
+</footer>
+
+<script>
+// Leaving while a response is still being prepared asks first.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest ? e.target.closest('a[data-exit]') : null;
+  if (!a) return;
+  var busy = document.querySelector('.screen.active');
+  if (busy && /^screen-loading/.test(busy.id) && !confirm('Your response is still being prepared. Leave anyway?')) e.preventDefault();
+});
+</script>
 
 <script type="module">
   import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';

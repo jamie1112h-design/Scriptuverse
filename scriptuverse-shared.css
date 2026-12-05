@@ -81,6 +81,26 @@ html, body {
   text-transform: uppercase;
 }
 
+/* ── NAVIGATION (v1_1_0) -- header "Your QuVive Plan" link and the footer row on every
+   Scriptuverse instrument page. Footer: All Instruments, Your QuVive Plan, QuVive Home. ── */
+.logo:hover { text-decoration: underline; text-underline-offset: 6px; }
+.hdr-sep { color: var(--text-faint); margin: 0 12px; }
+.suite-label a.plan-link-h {
+  font-weight: 700; color: var(--accent-deep); text-decoration: none;
+  text-transform: none; letter-spacing: 1px;
+}
+.suite-label a.plan-link-h:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer {
+  text-align: center;
+  padding: 26px 24px 34px; margin-top: 20px;
+  border-top: 1px solid rgba(155,120,65,0.20);
+  font-family: 'Google Sans', Arial, sans-serif; font-size: 16px; letter-spacing: 0.5px;
+}
+.site-footer a { color: var(--accent-deep); font-weight: 700; text-decoration: none; }
+.site-footer a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.site-footer .sep { color: var(--text-faint); margin: 0 14px; }
+@media print { .site-footer { display: none; } }
+
 /* ── HERO ── */
 .hero { text-align: center; padding: 40px 24px 28px; }
 .instrument-name {
@@ -325,5 +345,5 @@ html, body {
    shouldn't appear on the printed page) -- same fix, not a second one. ── */
 @media print {
   body { background: #fff; }
-  .hero, .btn-row, .progress-wrap, .status-line { display: none; }
+  .hero, .btn-row, .progress-wrap, .status-line, .site-footer { display: none; }
 }
